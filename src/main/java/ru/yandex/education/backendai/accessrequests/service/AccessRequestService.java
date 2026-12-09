@@ -48,7 +48,7 @@ public class AccessRequestService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "заявка не найдена");
         }
             existingDto.setVisitorName(dto.getVisitorName());
-            existingDto.setDateOfVisit(dto.getDateOfVisit());
+            existingDto.setVisitDate(dto.getVisitDate());
 
         return existingDto;
     }

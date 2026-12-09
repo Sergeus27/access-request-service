@@ -1,13 +1,19 @@
 package ru.yandex.education.backendai.accessrequests.dto;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.UUID;
+
 
 public class AccessRequestDto {
 
     // TODO 1: объяви три приватных поля:
      private UUID id;
      private String visitorName;
-     private String dateOfVisit;
+
+    @JsonProperty("visitDate")
+    @JsonAlias("dateOfVisit")
+     private String visitDate;
 
     public AccessRequestDto() {}
 
@@ -16,8 +22,8 @@ public class AccessRequestDto {
     public void setId(UUID id){this.id=id;}
     public String getVisitorName(){return visitorName;}
     public void setVisitorName(String visitorName){this.visitorName=visitorName;}
-    public String getDateOfVisit(){return dateOfVisit;}
-    public void setDateOfVisit(String dateOfVisit){this.dateOfVisit=dateOfVisit;}
+    public String getVisitDate(){return visitDate;}
+    public void setVisitDate(String visitDate){this.visitDate=visitDate;}
     // Шаблон геттера:  public Тип getXxx() { return xxx; }
     // Шаблон сеттера:  public void setXxx(Тип xxx) { this.xxx = xxx; }
 
@@ -25,5 +31,5 @@ public class AccessRequestDto {
     //   public String getVisitorName() { return visitorName; }
     //   public void setVisitorName(String visitorName) { this.visitorName = visitorName; }
     //
-    // Сделай то же самое для id и dateOfVisit.
+    // Сделай то же самое для id и visitDate.
 }
